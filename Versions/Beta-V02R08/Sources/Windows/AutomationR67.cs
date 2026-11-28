@@ -1,0 +1,11 @@
+using System;using System.Linq;using System.Collections.Generic;using System.Drawing;
+namespace Synkoz {
+ public sealed partial class SourceBindingR12 {public bool LocalR67;public List<GraphEvent15> TakeR67=new List<GraphEvent15>();internal double OriginR67;internal object CachedTakeR67;internal double CachedOriginR67;internal List<GraphEvent15> ShiftedR67;}
+ public sealed partial class SourceFlagsR67 {public string Id;public bool Preview=true,Record=true,RecordAudio=true;}
+ public sealed partial class CompositionSettingsR21 {public List<SourceFlagsR67> SourceFlagsR67=new List<SourceFlagsR67>();public bool RecordToolsR67=true,RecordMarkersR95=true,RecordTextR95=true,RecordLayoutsR95=true;internal SourceFlagsR67 FlagsR67(string id){var f=SourceFlagsR67.FirstOrDefault(x=>x.Id==id);if(f==null){f=new SourceFlagsR67{Id=id};SourceFlagsR67.Add(f);}return f;}}
+ internal static class LocalAutomationR67 {
+  internal static IEnumerable<GraphEvent15> Stream(SourceBindingR12 b){if(!object.ReferenceEquals(b.CachedTakeR67,b.TakeR67)||b.CachedOriginR67!=b.OriginR67){b.CachedTakeR67=b.TakeR67;b.CachedOriginR67=b.OriginR67;b.ShiftedR67=b.TakeR67.Select(e=>{var v=e.Copy();v.Time+=b.OriginR67;v.End+=b.OriginR67;return v;}).ToList();}return b.ShiftedR67;}
+  internal static void Cut(CompositionSettingsR21 s,double delta){foreach(var b in s.AllSourcesR24().SelectMany(n=>n.ControlsR12).Where(b=>b.LocalR67).Distinct()){var before=b.TakeR67.Where(e=>e.Time<=delta).OrderBy(e=>e.Time).LastOrDefault();var take=b.TakeR67.Where(e=>e.Time>delta).Select(e=>{var v=e.Copy();v.Time-=delta;v.End-=delta;return v;}).ToList();if(before!=null){var v=before.Copy();v.Time=0;v.End=.001;take.Insert(0,v);}b.TakeR67=take;if(b.PointsR06!=null)b.PointsR06=ParameterAutomationR06.Local(b.PointsR06,delta);}}
+  internal static double Display(GraphNode15 n,string p){switch(p){case "Opacité":return n.ImageOpacityR6;case "Luminosité":return n.BrightnessR12;case "Contraste":return n.ContrastR12;case "Orientation":return n.RotationR12;case "Rotation":return n.PlacementR4.AngleR19;case "Position X":return n.PlacementR4.X;case "Position Y":return n.PlacementR4.Y;case "Largeur":return n.PlacementR4.Width;case "Hauteur":return n.PlacementR4.Height;default:return double.NaN;}}
+ }
+}

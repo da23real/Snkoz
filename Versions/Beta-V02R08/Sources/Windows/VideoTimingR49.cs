@@ -1,0 +1,22 @@
+﻿using System;using System.Linq;using System.Collections.Generic;using System.Drawing;using System.Drawing.Imaging;
+namespace Synkoz {
+ public sealed class VideoTimingR49 {
+  public bool BodyMask;public bool Enabled,Progressive=true;public MidiSelectR4 Pause=new MidiSelectR4{Kind="Note",Note=60},Resume=new MidiSelectR4{Kind="Note",Note=61};public int PauseLevel=64,ResumeLevel=64;
+  public bool LoopPause;public double LoopBeats=1;public double CatchupBeats=4;public int EchoCount;public double EchoBeats=1,EchoOpacity=40;public string EchoMode="Musical";public MidiSelectR4 Echo=new MidiSelectR4{Kind="Note"};
+  public double RgbPixels;public MidiSelectR4 Rgb;public MidiSelectR4 Reveal;public string RevealShape="Ellipse";
+  public void Validate(){if(Pause==null||Resume==null||Echo==null||EchoCount<0||EchoCount>8||new[]{CatchupBeats,LoopBeats,EchoBeats,EchoOpacity,RgbPixels}.Any(v=>double.IsNaN(v)||double.IsInfinity(v))||CatchupBeats<=0||LoopBeats<=0||EchoBeats<=0||EchoOpacity<0||EchoOpacity>100||RgbPixels<0||RgbPixels>100)throw new Exception("Réglages vidéo MIDI invalides");}
+ }
+ internal static class VideoTimeR49 {
+  static bool Trigger(GraphEvent15 e,MidiSelectR4 s,int threshold,ref bool high){if(!s.Matches(e))return false;if(e.Kind!="CC")return true;bool next=e.Value>=threshold,result=next&&!high;high=next;return result;}
+  internal static double Map(VideoTimingR49 s,IEnumerable<GraphEvent15> events,Montage m,double now){if(!s.Enabled)return now;bool paused=false,ph=false,rh=false;double frozen=0,pauseAt=0,repeat=1,resume=0,delay=0,duration=1;
+   Func<double,double> current=t=>paused?(s.LoopPause?Math.Max(0,frozen-repeat)+(t-pauseAt)%Math.Max(.001,Math.Min(frozen,repeat)):frozen):t-delay*(1-Smooth(Math.Max(0,Math.Min(1,(t-resume)/duration))));
+   foreach(var e in events){if(e.Time>now)break;bool p=Trigger(e,s.Pause,s.PauseLevel,ref ph),r=Trigger(e,s.Resume,s.ResumeLevel,ref rh);if(p&&!paused){frozen=current(e.Time);pauseAt=e.Time;repeat=Math.Max(.001,e.Time-MusicalTimeR11.Time(m,MusicalTimeR11.Beat(m,e.Time)-s.LoopBeats));paused=true;}if(r&&paused){frozen=current(e.Time);paused=false;resume=e.Time;delay=s.Progressive?Math.Max(0,e.Time-frozen):0;duration=Math.Max(.001,MusicalTimeR11.Time(m,MusicalTimeR11.Beat(m,resume)+s.CatchupBeats)-resume);}}
+   return Math.Max(0,current(now));
+  }
+  static double Smooth(double x){return x*x*(3-2*x);}
+  internal static IEnumerable<double> Echoes(VideoTimingR49 s,IEnumerable<GraphEvent15> events,Montage m,double time){if(s.EchoMode=="Musical"){for(int i=s.EchoCount;i>=1;i--){double t=MusicalTimeR11.Time(m,MusicalTimeR11.Beat(m,time)-i*s.EchoBeats);if(t>=0)yield return t;}}else{var hits=new List<double>();int note=-1;foreach(var e in events){if(e.Time>time)break;if(!s.Echo.Matches(e))continue;if(s.EchoMode=="Note différente"&&e.Kind=="NoteOn"){if(e.Note==note)continue;note=e.Note;}hits.Add(e.Time);}foreach(var t in hits.Skip(Math.Max(0,hits.Count-s.EchoCount-1)).Take(Math.Min(s.EchoCount,Math.Max(0,hits.Count-1))))yield return t;}}
+  internal static GraphNode15 Look(GraphNode15 n,IEnumerable<GraphEvent15> ev,double time){var s=n.VideoTimingR49;if(s.Reveal==null)return n;var e=ev.LastOrDefault(x=>x.Time<=time&&s.Reveal.Matches(x));if(e==null)return n;var c=n.RenderCopyR19();double v=Math.Max(0,Math.Min(1,e.Value/127));c.MaskShapeR21=s.RevealShape;c.MaskWidthR21=c.MaskHeightR21=Math.Max(.1,v*100);c.MaskXR21=c.MaskYR21=(100-v*100)/2;if(v==0)c.ImageOpacityR6=0;return c;}
+  internal static Bitmap Rgb(Bitmap input,double offset){int d=(int)Math.Round(offset);if(d<=0)return input;var result=new Bitmap(input.Width,input.Height,PixelFormat.Format32bppArgb);var rect=new Rectangle(0,0,input.Width,input.Height);var a=input.LockBits(rect,ImageLockMode.ReadOnly,PixelFormat.Format32bppArgb);var b=result.LockBits(rect,ImageLockMode.WriteOnly,PixelFormat.Format32bppArgb);try{unsafe{for(int y=0;y<input.Height;y++){byte* src=(byte*)a.Scan0+y*a.Stride,dst=(byte*)b.Scan0+y*b.Stride;for(int x=0;x<input.Width;x++){int l=Math.Max(0,x-d)*4,r=Math.Min(input.Width-1,x+d)*4,i=x*4;dst[i]=src[r];dst[i+1]=src[i+1];dst[i+2]=src[l+2];dst[i+3]=src[i+3];}}}}finally{input.UnlockBits(a);result.UnlockBits(b);}input.Dispose();return result;}
+ }
+ internal sealed partial class GraphRun15 {List<GraphEvent15> studioEventsR49;List<GraphEvent15> StudioEventsR49{get{return studioEventsR49??(studioEventsR49=StudioModelR49.Events(model));}}}
+}

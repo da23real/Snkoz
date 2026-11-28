@@ -1,0 +1,22 @@
+using System;using System.Drawing;using System.Windows.Forms;using System.Runtime.InteropServices;using System.Linq;
+namespace Synkoz {
+ internal static class GpuAdaptersR86 {
+  [StructLayout(LayoutKind.Sequential,CharSet=CharSet.Unicode)]struct DD{public int cb;[MarshalAs(UnmanagedType.ByValTStr,SizeConst=32)]public string Name;[MarshalAs(UnmanagedType.ByValTStr,SizeConst=128)]public string Description;public int Flags;[MarshalAs(UnmanagedType.ByValTStr,SizeConst=128)]public string Id;[MarshalAs(UnmanagedType.ByValTStr,SizeConst=128)]public string Key;}
+  [DllImport("user32.dll",CharSet=CharSet.Unicode)]static extern bool EnumDisplayDevices(string device,uint index,ref DD data,uint flags);
+  internal static string[] List(){var found=new System.Collections.Generic.List<string>();var seen=new System.Collections.Generic.HashSet<string>();try{for(uint i=0;;i++){var d=new DD{cb=Marshal.SizeOf(typeof(DD))};if(!EnumDisplayDevices(null,i,ref d,0))break;if((d.Flags&0x1)==0||string.IsNullOrWhiteSpace(d.Description))continue;string s=d.Description.Trim();if(seen.Add(s))found.Add(s);}}catch(Exception ex){LogR9.Write(ex.ToString());}return found.ToArray();}
+ }
+ internal static class GpuSettingsR86 {
+  internal static Action<Preferences936> Add(TabControl tabs,Preferences936 prefs){
+   var page=new TabPage("GPU");var flow=new FlowLayoutPanel{Dock=DockStyle.Fill,AutoScroll=true,FlowDirection=FlowDirection.TopDown,WrapContents=false,Padding=new Padding(12)};page.Controls.Add(flow);tabs.TabPages.Add(page);
+   flow.Controls.Add(new Label{Text="Accélération des images — preview, placement et rendu",AutoSize=true});
+   var mode=new ComboBox{Width=390,DropDownStyle=ComboBoxStyle.DropDownList};mode.Items.AddRange(new object[]{"Automatique — GPU pour les traitements adaptés","CPU uniquement","GPU si disponible — CPU en cas d'échec"});mode.SelectedIndex=Enum.IsDefined(typeof(GpuModeR86),prefs.GpuModeR86)?(int)prefs.GpuModeR86:0;flow.Controls.Add(mode);
+   var status=new Label{Text="Carte graphique : non testée",AutoSize=true,MaximumSize=new Size(650,0)};flow.Controls.Add(status);var probe=new Button{Text="Tester / réinitialiser le GPU",AutoSize=true};flow.Controls.Add(probe);
+   var gpuList=GpuAdaptersR86.List();flow.Controls.Add(new Label{AutoSize=true,MaximumSize=new Size(650,0),Text="Cartes graphiques détectées : "+(gpuList.Length==0?"aucune":string.Join(" · ",gpuList))});
+   var winGpu=new Button{Text="Paramètres graphiques Windows…",AutoSize=true};winGpu.Click+=delegate{try{System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("ms-settings:display-advancedgraphics"){UseShellExecute=true});}catch(Exception ex){LogR9.Write(ex.ToString());}};flow.Controls.Add(winGpu);
+   flow.Controls.Add(new Label{AutoSize=true,MaximumSize=new Size(650,0),Text="Le GPU traite les placements et le mélange des calques compatibles. Les autres effets et le décodage vidéo restent sur CPU. Les petites images peuvent rester sur CPU en mode automatique.\n\nWindows choisit la carte utilisée ; son nom réel apparaît ci-dessus. L'interpolation GPU peut produire de légères différences aux contours par rapport au CPU. Le choix est appliqué avec Enregistrer."});
+   bool tested=false;Action<bool> test=async reset=>{if(probe.IsDisposed||!page.IsHandleCreated)return;probe.Enabled=false;status.Text="Test du GPU en cours…";try{var info=await(reset?GpuRenderR86.ResetAsync():GpuRenderR86.ProbeAsync());if(page.IsDisposed)return;status.Text=info.Status==GpuStatusR86.Available?"GPU disponible : "+info.Renderer+"\nOpenGL "+info.Version+" — textures jusqu'à "+info.MaxTexture+" px":"Retour CPU : "+(info.Error??"GPU indisponible");status.Text+="\nTraitements GPU réussis : "+GpuRenderR86.SuccessCount;if(info.Status==GpuStatusR86.Available&&gpuList.Length>0&&(info.Renderer??"").ToLowerInvariant().Contains("intel")&&gpuList.Any(a=>a.ToLowerInvariant().Contains("nvidia")))status.Text+="\n\nUne carte NVIDIA est détectée, mais le rendu utilise actuellement l’Intel. Windows choisit la carte : ouvre « Paramètres graphiques Windows… » et mets Snkoz (Snkoz-Beta-V02R08.exe) en « Performances élevées » pour utiliser la NVIDIA, puis relance.";}catch(Exception ex){LogR9.Write(ex.ToString());if(!page.IsDisposed)status.Text="Retour CPU : "+ex.Message;}finally{if(!probe.IsDisposed)probe.Enabled=true;}};
+   probe.Click+=delegate{test(true);};page.VisibleChanged+=delegate{if(page.Visible&&!tested){tested=true;test(false);}};
+   return p=>{p.GpuModeR86=(GpuModeR86)mode.SelectedIndex;};
+  }
+ }
+}

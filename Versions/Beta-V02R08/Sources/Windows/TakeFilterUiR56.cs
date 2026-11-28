@@ -1,0 +1,8 @@
+﻿using System;using System.IO;using System.Linq;using System.Drawing;using System.Windows.Forms;
+namespace Synkoz {
+ internal sealed partial class TakeCleanerR54 {
+  ComboBox displayR56,deleteTargetR56;
+  void InitFilterR56(Control host){host.Controls.Add(new Label{Text="Afficher",AutoSize=true,Margin=new Padding(10,7,2,0)});displayR56=new ComboBox{Width=95,DropDownStyle=ComboBoxStyle.DropDownList};deleteTargetR56=new ComboBox{Width=175,DropDownStyle=ComboBoxStyle.DropDownList};displayR56.Items.AddRange(new object[]{"Tout","Brut","Coupée"});deleteTargetR56.Items.AddRange(new object[]{"Tout — brut et coupée","Brut","Coupée"});host.Controls.Add(displayR56);host.Controls.Add(new Label{Text="Suppression",AutoSize=true,Margin=new Padding(10,7,2,0)});host.Controls.Add(deleteTargetR56);displayR56.SelectedIndex=0;deleteTargetR56.SelectedIndex=0;displayR56.SelectedIndexChanged+=delegate{ApplyFilterR56();};deleteTargetR56.SelectedIndexChanged+=delegate{status.Text="Suppression des pistes cochées : "+deleteTargetR56.Text;};var refresh=new Button{Text="Actualiser",AutoSize=true};host.Controls.Add(refresh);refresh.Click+=delegate{if(deletingR57)return;InvalidateSizesR55();foreach(TreeNode node in tree.Nodes)MeasureTreeR55(node);if(Directory.Exists(address.Text))LoadFolder(address.Text);};}
+  void ApplyFilterR56(){Pause();ClearPlayers();updating=true;try{files.Items.Clear();if(take!=null)foreach(var f in take.Files.Where(f=>TakeMediaKindsR56.Matches(f,displayR56.SelectedIndex)))files.Items.Add(f,true);}finally{updating=false;}if(take!=null){status.Text=files.Items.Count+" fichiers sélectionnés · décoche ceux à exclure";UpdatePlayers();SeekStart();}}
+ }
+}

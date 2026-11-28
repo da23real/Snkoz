@@ -1,0 +1,10 @@
+﻿using System;using System.Drawing;using System.Windows.Forms;
+namespace Synkoz {
+ internal sealed class AccordionSectionR66:Panel {
+  readonly Button heading;readonly Func<Control> create;Control content;bool expanded,arranging;internal Action<bool> OpenChanged;internal int Builds;
+  internal bool Expanded {get{return expanded;}set{if(expanded==value)return;if(value&&content==null){var created=create();content=created;Builds++;Controls.Add(content);content.Location=new Point(4,34);content.SizeChanged+=delegate{LayoutSection();};}expanded=value;if(content!=null)content.Visible=value;heading.Invalidate();LayoutSection();if(OpenChanged!=null)OpenChanged(value);}}
+  internal AccordionSectionR66(string title,Func<Control> factory,bool open){create=factory;Width=740;Margin=new Padding(0,4,0,4);heading=new Button{FlatStyle=FlatStyle.Flat,Height=30,Text=title,AccessibleName=title,AccessibleRole=AccessibleRole.PushButton};heading.FlatAppearance.BorderSize=0;heading.Paint+=(o,e)=>{var c=SystemColors.ControlText;int y=heading.Height/2;using(var pen=new Pen(SystemColors.ControlDark)){int text=TextRenderer.MeasureText(title,heading.Font).Width;int left=Math.Max(22,(heading.Width-text)/2-8),right=Math.Min(heading.Width-22,(heading.Width+text)/2+8);e.Graphics.DrawLine(pen,22,y,left,y);e.Graphics.DrawLine(pen,right,y,heading.Width-22,y);}TextRenderer.DrawText(e.Graphics,expanded?"▼":"▶",heading.Font,new Point(3,6),c);TextRenderer.DrawText(e.Graphics,expanded?"▼":"◀",heading.Font,new Point(Math.Max(3,heading.Width-20),6),c);};heading.Click+=delegate{Expanded=!Expanded;};Controls.Add(heading);Expanded=open;LayoutSection();}
+  void LayoutSection(){if(arranging)return;arranging=true;try{heading.Width=Math.Max(100,ClientSize.Width);if(content!=null){content.Width=Math.Max(100,ClientSize.Width-8);content.PerformLayout();}Height=34+(expanded&&content!=null?content.PreferredSize.Height+8:0);}finally{arranging=false;}}
+  protected override void OnSizeChanged(EventArgs e){base.OnSizeChanged(e);if(heading!=null)LayoutSection();}
+ }
+}
