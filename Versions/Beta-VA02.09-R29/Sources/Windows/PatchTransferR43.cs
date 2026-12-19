@@ -1,0 +1,14 @@
+﻿using System;using System.Collections.Generic;using System.Linq;using System.Windows.Forms;
+namespace Synkoz {
+ internal sealed class PatchTransferR43 {
+  string id;int rows;List<MidiPatchAssignmentR2> pending;
+  internal List<MidiPatchAssignmentR2> Accept(string line){var p=line.Split(',');if(p.Length<3||p[0]!="SKPATCH37")return null;if(p[1]=="BEGIN"&&p.Length==3){id=p[2];rows=0;pending=new List<MidiPatchAssignmentR2>();return null;}if(pending==null||p[2]!=id)return null;if(p[1]=="END"&&p.Length==4){int count;if(!int.TryParse(p[3],out count)||count!=rows){pending=null;throw new FormatException("Transfert des patchs Teensy incomplet.");}var result=pending;pending=null;return result;}if(p[1]!="P"||p.Length!=12){pending=null;throw new FormatException("Trame de patch Teensy invalide.");}int track=int.Parse(p[3]),channel=int.Parse(p[4]),kind=int.Parse(p[5]),number=int.Parse(p[6]),bits=int.Parse(p[7]),value=int.Parse(p[8]);if(track<0||track>15||channel<0||channel>15||kind<0||kind>2||number<0||number>(kind==1?16383:127)||(bits!=7&&bits!=14)||(kind!=1&&bits!=7)||value< -1||value>(bits==7?127:16383))throw new FormatException("Valeur de patch Teensy hors limites.");var assignment=pending.FirstOrDefault(a=>a.SourceTrack==track&&a.Channel==channel+1);if(assignment==null){assignment=new MidiPatchAssignmentR2{SourceTrack=track,Channel=channel+1};pending.Add(assignment);}var patch=assignment.Patches.FirstOrDefault(a=>a.Name==p[9]);if(patch==null){patch=new PatchR2{Name=p[9],Source="Tee"};assignment.Patches.Add(patch);}patch.Parameters.Add(new PatchParamR2{Kind=kind,Number=number,Bits=bits,ValueR43=value,Name=p[10],Short=p[11]});rows++;return null;}
+ }
+ public sealed partial class CapturePanel {
+  readonly PatchTransferR43 patchTransfer43=new PatchTransferR43();
+  bool PatchPacket43(string packet){if(!packet.StartsWith("SKPATCH37,"))return false;try{var received=patchTransfer43.Accept(packet);if(received!=null&&project!=null){project.MidiPatchesR2.RemoveAll(a=>a.Patches.All(p=>p.Source=="Tee"));project.MidiPatchesR2.AddRange(received);project.Save();}}catch(Exception ex){ErrorR8.Show(this,ex.Message);}return true;}
+ }
+ internal static class NoteLabelsR43 {
+  internal static string Label(Montage m,int track,int channel,int note){if(track==32){var marker=ProjectMidiR60.Owner(m).NamedMarkersR67.FirstOrDefault(x=>x.Note==note);if(marker!=null)return marker.Name;}var settings=ProjectMidiR60.Settings(m);var custom=settings.UseNames?settings.NotesR70.FirstOrDefault(n=>n.Note==note&&n.Channel==(track>=17?track:channel+1)):null;if(custom!=null)return custom.Name;var p=m.MidiPatchesR2.Where(a=>a.SourceTrack>=0?a.SourceTrack==track:a.Channel==channel+1).SelectMany(a=>a.Patches).OrderBy(a=>a.Name,StringComparer.OrdinalIgnoreCase).SelectMany(a=>a.Parameters).FirstOrDefault(a=>a.Kind==2&&a.Number==note);return p==null?note.ToString():p.Name;}
+ }
+}

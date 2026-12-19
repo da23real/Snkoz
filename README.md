@@ -6,9 +6,11 @@ Un projet développé par **da23real**, actuellement en bêta. **Snkoz a été c
 
 ## 1. Télécharger et installer
 
-**[Télécharger Snkoz pour Windows — Beta V02R08](https://github.com/da23real/Snkoz/releases/download/beta-v02r08/Snkoz-Beta-V02R08-Windows.zip)**
+**[Télécharger Snkoz pour Windows — Beta VA02.09 R29](https://github.com/da23real/Snkoz/releases/latest/download/Snkoz-Windows.zip)**
 
-Extrais entièrement le ZIP dans un dossier où tu peux écrire, ajoute FFmpeg et ffprobe dans `Dependencies`, puis lance `Windows/Snkoz-Beta-V02R08.exe`. Les ressources visuelles et le moteur GM sont inclus. [Guide d’installation](Versions/Beta-V02R08/INSTALLATION.md).
+Extrais entièrement le ZIP, ajoute `ffmpeg.exe` et `ffprobe.exe` dans `Dependencies`, puis lance `Windows/Snkoz-Beta-VA02.09-R29.exe`. [Guide d’installation](Versions/Beta-VA02.09-R29/INSTALLATION.md).
+
+**Pour suivre la vidéo sur la synchronisation multicaméra**, ouvre **Prise**, configure une piste avec une entrée audio locale et choisis **Synchro carte son** dans la liste des modes. Sélectionne ensuite la piste de référence et le tempo. Ce mode utilise le flux audio de ton PC, sans Arduino. Les caméras gardent leurs propres horloges.
 
 **[Télécharger le compagnon caméra Android — Prise USB R44](https://github.com/da23real/Snkoz/releases/download/beta-v02r08/Prise-USB-VA01.36-R44.apk)**
 
@@ -22,11 +24,11 @@ Prise USB permet d’utiliser ton smartphone Android comme caméra synchronisée
 
 ## 3. Comprendre et modifier Snkoz avec une IA
 
-Tu peux donner les [sources du logiciel Windows](Versions/Beta-V02R08/Sources/Windows) à une IA de programmation pour obtenir de l’aide, comprendre une fonction ou réaliser une modification. Décris précisément ton besoin et demande-lui d’expliquer les changements, de compiler le logiciel et de tester le résultat. [Sources à télécharger](https://github.com/da23real/Snkoz/releases/download/beta-v02r08/Snkoz-Beta-V02R08-Sources.zip) · [Guide de développement](Versions/Beta-V02R08/DEVELOPPEMENT.md).
+Tu peux donner les [sources du logiciel Windows](Versions/Beta-VA02.09-R29/Sources/Windows) à une IA de programmation pour obtenir de l’aide, comprendre une fonction ou réaliser une modification. Décris précisément ton besoin et demande-lui d’expliquer les changements, de compiler le logiciel et de tester le résultat. [Sources à télécharger](https://github.com/da23real/Snkoz/releases/download/beta-va02.09-r29/Snkoz-Sources.zip) · [Guide de développement](Versions/Beta-VA02.09-R29/DEVELOPPEMENT.md).
 
 **Tu as adapté Snkoz ou ajouté une fonction ? Partage-moi tes modifications !** Tu peux ouvrir une [proposition de modification](https://github.com/da23real/Snkoz/pulls) ou une [discussion dans les signalements](https://github.com/da23real/Snkoz/issues). Je pourrai les étudier pour une future publication en te créditant, avec ton accord.
 
-[Licence](LICENSE) · [Téléchargements et empreintes](https://github.com/da23real/Snkoz/releases/tag/beta-v02r08) · [Versions précédentes](https://github.com/da23real/Snkoz/releases).
+[Licence](LICENSE) · [Téléchargements et empreintes](https://github.com/da23real/Snkoz/releases/tag/beta-va02.09-r29) · [Versions précédentes](https://github.com/da23real/Snkoz/releases).
 
 ## 4. Soutenir le projet
 

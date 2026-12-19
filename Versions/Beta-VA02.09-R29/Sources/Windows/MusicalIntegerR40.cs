@@ -1,0 +1,9 @@
+﻿using System;using System.Windows.Forms;
+namespace Synkoz {
+ internal static class MusicalIntegerR40 {
+  internal static readonly double[] Factors={4,2,1,.5,.25,.125,.0625,.03125,.015625,1.0/96};
+  internal static Control Editor(double value,double min,double max,Action<double> set,object owner,string member){var panel=new FlowLayoutPanel{Width=350,Height=38,WrapContents=false};var unit=new DurationComboR43{Width=155,DropDownStyle=ComboBoxStyle.DropDownList};unit.Items.AddRange(new object[]{"Mesures","𝅗𝅥","♩","♪","𝅘𝅥𝅯","𝅘𝅥𝅰","𝅘𝅥𝅱","𝅘𝅥𝅲","𝅥","Ticks (96/♩)"});MusicSymbolsR43.Install(unit);int initial=9;int[] order={4,5,6,7,8,2,3,1,0,9};foreach(int i in order)if(Math.Abs(value/Factors[i]-Math.Round(value/Factors[i]))<.000001){initial=i;break;}var number=UiR2.Number(0,-100000000,100000000,0);number.Width=150;number.Increment=1;bool updating=false;Action<bool> update=commit=>{updating=true;double factor=Factors[unit.SelectedIndex];decimal low=(decimal)Math.Ceiling(min/factor-1e-8),high=(decimal)Math.Floor(max/factor+1e-8);number.Enabled=low<=high;if(low<=high){number.Minimum=Math.Min(-100000000,low);number.Maximum=Math.Max(100000000,high);number.Value=Math.Max(low,Math.Min(high,(decimal)Math.Round(value/factor,MidpointRounding.AwayFromZero)));number.Minimum=low;number.Maximum=high;if(commit){value=(double)number.Value*factor;set(value);}}updating=false;};unit.SelectedIndex=initial;unit.SelectedIndexChanged+=(s,e)=>update(true);number.ValueChanged+=(s,e)=>{if(updating)return;updating=true;number.Value=Math.Max(number.Minimum,Math.Min(number.Maximum,Math.Round(number.Value,0,MidpointRounding.AwayFromZero)));updating=false;value=(double)number.Value*Factors[unit.SelectedIndex];set(value);};update(false);panel.Controls.Add(number);panel.Controls.Add(unit);SimulationBindingR32.Attach(panel,owner,member,min,max,6);var binding=SimulationBindingR32.Get(panel);if(binding!=null)binding.InitialValue=value;return panel;}
+ }
+}
+
+
