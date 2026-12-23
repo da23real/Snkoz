@@ -4,11 +4,17 @@
 
 Un projet développé par **da23real**, actuellement en bêta. **Snkoz a été créé sans connaissance en programmation, uniquement avec GPT Codex et DeepSeek.**
 
+## Créer une vidéo avec une IA
+
+**[Quels fichiers envoyer à l’IA et comment décrire ton film ?](Documentation/Animaclic-pour-IA/README.md)** · **[Télécharger le kit IA et la scène d’essai](https://github.com/da23real/Snkoz/releases/download/beta-va02.09-r36/Snkoz-Animaclic-IA.zip)**
+
+Tu peux demander « pars de ma photo, fais un zoom lent, allume la lampe et éclaire le mur au premier accent de mon MIDI ». Le guide explique comment préparer les gestes au clic, les effets locaux, les voix et la musique General MIDI à l’export. [Essaie la lampe en huit secondes](Documentation/Animaclic-pour-IA/04_Premier_plan.md) avant de passer à un épisode entier.
+
 ## 1. Télécharger et installer
 
-**[Télécharger Snkoz pour Windows — Beta VA02.09 R29](https://github.com/da23real/Snkoz/releases/latest/download/Snkoz-Windows.zip)**
+**[Télécharger Snkoz pour Windows — Beta VA02.09 R36](https://github.com/da23real/Snkoz/releases/latest/download/Snkoz-Windows.zip)**
 
-Extrais entièrement le ZIP, ajoute `ffmpeg.exe` et `ffprobe.exe` dans `Dependencies`, puis lance `Windows/Snkoz-Beta-VA02.09-R29.exe`. [Guide d’installation](Versions/Beta-VA02.09-R29/INSTALLATION.md).
+Extrais entièrement le ZIP, ajoute `ffmpeg.exe` et `ffprobe.exe` dans `Dependencies`, puis lance `Windows/Snkoz-Beta-VA02.09-R36.exe`. [Guide d’installation](Versions/Beta-VA02.09-R36/INSTALLATION.md).
 
 **Pour suivre la vidéo sur la synchronisation multicaméra**, ouvre **Prise**, configure une piste avec une entrée audio locale et choisis **Synchro carte son** dans la liste des modes. Sélectionne ensuite la piste de référence et le tempo. Ce mode utilise le flux audio de ton PC, sans Arduino. Les caméras gardent leurs propres horloges.
 
@@ -22,16 +28,14 @@ Prise USB permet d’utiliser ton smartphone Android comme caméra synchronisée
 
 [Voir les vidéos montées avec Snkoz](https://youtube.com/playlist?list=PLdB1EKxLWc_E).
 
-## 3. Comprendre et modifier Snkoz avec une IA
+## 3. Préparer un film avec une IA
 
-Tu peux donner les [sources du logiciel Windows](Versions/Beta-VA02.09-R29/Sources/Windows) à une IA de programmation pour obtenir de l’aide, comprendre une fonction ou réaliser une modification. Décris précisément ton besoin et demande-lui d’expliquer les changements, de compiler le logiciel et de tester le résultat. [Sources à télécharger](https://github.com/da23real/Snkoz/releases/download/beta-va02.09-r29/Snkoz-Sources.zip) · [Guide de développement](Versions/Beta-VA02.09-R29/DEVELOPPEMENT.md).
+Joins le [guide complet](Documentation/Animaclic-pour-IA/03_Guide_IA_Snkoz_Animaclic.md), l’[exemple de projet](Documentation/Animaclic-pour-IA/04_Premier_plan.md) et les médias nécessaires à ta demande. Le kit inclut un modèle pour la version Windows R36. Le guide indique comment vérifier l’import, le montage et le rendu sur le PC de destination.
 
-**Tu as adapté Snkoz ou ajouté une fonction ? Partage-moi tes modifications !** Tu peux ouvrir une [proposition de modification](https://github.com/da23real/Snkoz/pulls) ou une [discussion dans les signalements](https://github.com/da23real/Snkoz/issues). Je pourrai les étudier pour une future publication en te créditant, avec ton accord.
-
-[Licence](LICENSE) · [Téléchargements et empreintes](https://github.com/da23real/Snkoz/releases/tag/beta-va02.09-r29) · [Versions précédentes](https://github.com/da23real/Snkoz/releases).
+[Licence](LICENSE) · [Téléchargements et empreintes](https://github.com/da23real/Snkoz/releases/tag/beta-va02.09-r36) · [Versions précédentes](https://github.com/da23real/Snkoz/releases).
 
 ## 4. Soutenir le projet
 
-Si Snkoz t’est utile, tu peux soutenir son développement :
+Si Snkoz t’est utile, tu peux soutenir son développement.
 
 **[Soutenir da23real sur Ko-fi](https://ko-fi.com/ers115)**
