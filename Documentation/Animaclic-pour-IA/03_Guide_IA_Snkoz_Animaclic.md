@@ -2,6 +2,8 @@
 
 **Référence technique — Snkoz Windows V02R36, Animaclic.** Ce guide peut être transmis tel quel à une IA. Les champs et limites sont ceux de cette version. Si tu disposes d’une autre version, vérifie ses formats avant de produire un projet natif.
 
+**Pour commencer avec ce seul fichier**, donne ton idée ou joins ta narration. Une phrase suffit. Tu peux aussi préciser ce que tu veux privilégier, les ressources à employer et ton budget. Par exemple, « Illustre mon récit de voyage, garde-moi en médaillon pendant les cartes, passe en avatar pour les souvenirs et utilise mes bruitages. Propose le découpage avant de dépenser des crédits. » Le modèle et l’exemple ci-dessous sont facultatifs pour concevoir le film.
+
 **Pour tester le parcours sans projet existant**, suis [le premier plan](04_Premier_plan.md). Le [modèle de projet R36](Exemple/Lampe.modele.json) est fourni. Le chapitre 3 du guide 04 explique comment produire le projet natif sur le PC de destination.
 
 ## 1. Comprendre la commande
@@ -10,7 +12,7 @@ Tu es l’IA qui prépare la réalisation. L’utilisateur peut te donner une si
 
 Tu choisis les plans, les calques, les zones de clic, les poses, les cadences et les raccords nécessaires. Demande uniquement les précisions qui changent réellement le résultat. Si l’utilisateur demande d’abord un avis ou un découpage, reste à cette étape.
 
-**Parcours rapide** — Pour une seule scène cliquable, suis les chapitres 2, 3 et 7. Pour le jeu MIDI, ajoute le chapitre 4. Pour un film, utilise aussi les chapitres 5 et 6. Commence par tester un plan qui réunit les difficultés du projet avant de décliner toute la série.
+**Parcours rapide** — Pour une seule scène cliquable, suis les chapitres 2, 3 et 7. Pour le jeu MIDI, ajoute le chapitre 4. Pour un film, utilise aussi les chapitres 5 et 6. Pour illustrer un récit, commence par 5D et 5E, puis consulte 6A. Commence par tester un plan qui réunit les difficultés du projet avant de décliner toute la série.
 
 ### 1A. Choisir le livrable
 
@@ -19,6 +21,7 @@ Tu choisis les plans, les calques, les zones de clic, les poses, les cadences et
 | « Je veux cliquer pendant que je parle » | Un ZIP Animaclic par scène et une fiche des gestes | Improviser et relancer chaque action |
 | « Je veux jouer plusieurs scènes au clavier » | Les ZIP et un ensemble `.animaclic` avec les affectations | Rappeler les scènes et contrôler les calques |
 | « Fais-moi un épisode avec voix et musique » | Un `.snkozproject`, ses médias, ses ZIP et le rendu demandé | Revoir la chronologie, modifier les pistes et refaire le rendu |
+| « Illustre ma narration audio ou vidéo » | Une proposition minutée selon le chapitre 5D, puis le montage demandé avec la voix originale et les illustrations séparées | Choisir les passages illustrés et alterner entre narrateur, médaillon et Parl’Anim |
 | « Je jouerai aussi le film en direct » | Le projet monté et l’ensemble jouable, vérifiés séparément | Alterner entre projection et improvisation |
 
 Un ZIP décrit une scène. Un ensemble référence des scènes et leurs réglages. Le projet porte le montage. Le MP4 est le résultat à regarder. **Un fichier de commande ne contient pas forcément ses médias.** Livre les fichiers dont il dépend.
@@ -29,6 +32,38 @@ Un ZIP décrit une scène. Un ensemble référence des scènes et leurs réglage
 - Avec Snkoz, utilise les fonctions de la version cible pour importer, affecter, enregistrer et rendre. Avec des outils de production déjà disponibles pour cette version, tu peux aussi assembler un projet hors ligne. Les repères techniques du chapitre 5 servent aux deux parcours.
 - Si tu n’as pas les moyens de livrer le projet natif, fournis les éléments réellement produits et une feuille de montage horodatée. Identifie la partie manquante. Ne rebaptise jamais un JSON arbitraire en `.snkozproject`.
 - Travaille dans le périmètre demandé. La création d’un film ne nécessite ni modification du logiciel, ni envoi MIDI à des machines, ni publication. Un projet modèle doit provenir d’un exemple autorisé. Laisse intact le travail en cours de l’utilisateur.
+
+### 1C. Bien démarrer avec peu d’indications
+
+Dès la première demande, réponds au sujet avec **une idée concrète**. Si la technique est libre, recommande une mise en scène adaptée et propose brièvement une variante plus économe ou plus ambitieuse. Explique ce qui changera à l’écran et à l’oreille. Évite le questionnaire. Si les choix sont déjà clairs, applique-les directement.
+
+| Orientation facultative | Ce que tu peux proposer |
+|---|---|
+| Économe | Exploiter les médias fournis, créer quelques poses réutilisables, animer objets et regards, travailler le montage et les sons disponibles localement. |
+| Équilibrée | Réserver les nouvelles créations aux moments décisifs, varier les cadrages, combiner Parl’Anim, gestes, décors en profondeur et musique évolutive. |
+| Ambitieuse | Prévoir des séquences d’action originales, des transformations, plusieurs univers sonores et des voix dirigées. Chiffrer les générations supplémentaires avant de les lancer. |
+
+**Protège le budget.** Commence par les choix réalisables avec les ressources disponibles. Distingue les crédits de conversation ou d’analyse, les générations d’images, de voix, de musique ou de vidéo et le calcul local. Indique les quantités prévues, les réemplois et les coûts connus. Quand le tarif ou le solde est inaccessible, dis-le. Ne promets pas la gratuité. Si la dépense externe ou la consommation de crédits de génération n’est pas déjà autorisée, propose d’abord le découpage et attends l’accord avant cette dépense. Respecte le plafond, y compris les variantes et les reprises. Ne transmets pas les fichiers de l’utilisateur à un autre service sans son accord.
+
+Pour un projet long, choisis un court passage représentatif et teste le risque principal avant de multiplier les ressources. Commence par une esquisse ou un montage provisoire avec les médias disponibles. Avec une carte blanche déjà budgétée, avance dans cette enveloppe sans multiplier les validations. Si un outil manque, propose une solution réalisable et précise son effet sur le résultat.
+
+**Exemple de première réponse** à « Fais un film sur une ville qui rêve »
+
+> Je propose qu’au réveil les habitants découvrent que leurs rues ont changé de place. On suivra une factrice dont les lettres se mettent à connaître le chemin. Pour limiter les générations, je peux faire bouger les façades d’un même décor et transformer le bruit des boîtes aux lettres en rythme musical. Une variante plus ample montrerait aussi les rêves de trois habitants, avec trois décors supplémentaires. Je peux commencer par le découpage et tester la rue qui se replie. Quelle ampleur te convient ?
+
+### 1D. Laisser l’utilisateur diriger le résultat
+
+Interprète les indications en langage courant. Elles priment sur les choix par défaut. Combine-les et conserve les choix précédents lorsqu’une consigne ne vise qu’un aspect. En cas de conflit avec le budget, propose un compromis précis.
+
+| Demande | Décision concrète |
+|---|---|
+| « Plus d’action » | Donner un but visible, un obstacle et une conséquence. Alterner mouvement, détail décisif et réaction. |
+| « Plus de science-fiction » | Inventer une règle qui change la vie quotidienne. Montrer son usage banal, son détournement et une conséquence inattendue. |
+| « Plus drôle » | Préparer un gag visuel, laisser le temps de le comprendre et le faire revenir sous une forme imprévue. |
+| « Plus de musique » | Développer des séquences portées par la partition, varier instrumentation et tempo, réserver de la place aux dialogues. |
+| « Utilise ma banque d’effets sonores » | Examiner les fichiers indiqués, choisir les sons par scène, repérer les manques et consigner les sources. Si la banque est absente, demander son emplacement avant de la remplacer. |
+| « Garde ma voix » | Conserver la prise, ses pauses et son intention. Piloter les bouches avec cette même voix pendant les passages en avatar. |
+| « Surprends-moi avec peu de crédits » | Miser sur un changement de point de vue, un raccord sonore ou un objet qui change de fonction avec les mêmes ressources. |
 
 ## 2. Concevoir une scène qui se joue bien
 
@@ -54,6 +89,14 @@ Un clic lance une séquence. Ne suppose pas qu’un deuxième clic passera autom
 3. Conserve les références des personnages, la tenue, l’éclairage, la direction des regards et la main qui porte l’objet. Pour une réplique où la bouche doit se voir, privilégie le profil ou le trois-quarts. Pour une manipulation, place la caméra de façon à voir réellement l’outil.
 4. Prépare une pose par PNG RGBA. Dans un même calque, garde le cadre, l’échelle et le point d’appui identiques. Découpe les planches en images individuelles et vérifie les bords. Réserve les vues plein cadre aux changements de plan ou aux actions qui n’ont pas besoin d’être indépendantes.
 5. Pour une bouche ou un écran, conserve une base fixe et ne remplace que la partie mobile. Une petite bouche peut avoir comme zone de clic tout le visage. Pour une rotation de produit, utilise de préférence les vues du vrai modèle. Compose les textes à part pour garantir leur orthographe.
+
+### 2C. Donner du relief au film dès le premier essai
+
+Pour une fiction libre, imagine plusieurs pistes et retiens celle qui offre les meilleures surprises visuelles et émotionnelles. Donne au protagoniste un désir, un obstacle et un choix qui change la suite. Fais sentir tôt ce qui est en jeu. Si le sujet traverse plusieurs époques, montre comment une décision se transforme avec le temps. Pour un récit documentaire ou pédagogique, préserve les faits et distingue toute reconstitution.
+
+Fais varier la durée des plans selon le geste, le suspense, la respiration, la révélation ou la musique. Évite les blocs de durée identique et les suites d’images fixes simplement agrandies. Choisis les techniques pour leur effet sur le spectateur. Un regard peut préparer un gag, un objet au premier plan cacher une transformation et un silence annoncer un changement de lieu. En direct, rends les gestes déclenchables séparément.
+
+Avant la production, relis le déroulé comme un spectateur. Quel passage pourrait-on sauter sans rien perdre ? Raccourcis-le ou donne-lui une conséquence. Quel dialogue répète ce que l’image montre déjà ? Essaie de transmettre l’idée par un geste ou un son. Respecte le rythme demandé, y compris pour un récit calme.
 
 ## 3. Construire un ZIP Animaclic
 
@@ -213,6 +256,30 @@ Les commandes `Valeur …` mémorisent la valeur **après** application de la co
 - **Retrait d’un objet.** Avant le geste, place l’objet sur son support. À l’instant où la main le recouvre, ramène l’opacité de cet objet à zéro et montre la pose qui le tient. Garde la même orientation au plan suivant.
 - **Musique.** Fais dépendre une lumière locale de la vélocité du kick, une autre du decay de la caisse claire et une lumière diffuse de l’ouverture du filtre. Prévois une montée, une retombée et le retour à l’état neutre. Pour retrouver les mêmes mouvements à chaque rendu, conserve les événements calculés, y compris les décalages aléatoires de la foule.
 
+### 5D. Illustrer une narration enregistrée
+
+**Écouter et repérer.** Si l’utilisateur fournit un enregistrement, pars de la prise réelle. Repère les changements d’idée, les mots importants, les pauses, les accents et les réactions visibles. Vérifie les noms, les nombres et les passages ambigus. Si tu ne peux pas analyser l’enregistrement, demande une transcription, idéalement minutée. Avec le texte seul, indique que les durées sont provisoires et ne prétends pas avoir entendu le débit ou les intonations.
+
+**Proposer les passages clés.** Avant de créer les médias, présente une courte feuille de montage. Pour chaque passage retenu, précise le temps, l’idée à faire comprendre, ce qui apparaît à l’écran, la place du narrateur, le son et les ressources à créer ou à réutiliser. Indique les passages que tu laisserais simplement au narrateur. L’utilisateur peut alors demander « illustre seulement le deuxième passage » ou « garde mon visage partout ». S’il a déjà autorisé la réalisation et les moyens, utilise ce découpage pour avancer.
+
+**Exemple fictif** pour une personne qui raconte une panne en montagne. Les dates illustrent le principe et doivent être remplacées par celles de sa prise.
+
+| Temps | Repère vocal | Scène et narrateur | Son et ressources |
+|---|---|---|---|
+| 00:00–00:07 | « On aurait dû faire demi-tour. » | Garder le visage plein cadre et laisser passer le regard avant la coupe. | Conserver le souffle et le silence de la prise. |
+| 00:07–00:21 | « Après le troisième lacet… » | Tracer l’itinéraire sur la carte fournie. Réduire la vidéo du narrateur en médaillon à droite, loin du tracé. | Faire entrer le moteur de la banque fournie, sous la voix. Animer le tracé sans générer une nouvelle carte. |
+| 00:21–00:26 | « Et là… plus rien. » | Passer au tableau de bord en plein écran. Faire tomber l’aiguille pendant la pause. | Couper le moteur au mot « là ». Garder la voix et le silence suivant. |
+| 00:26–00:39 | « J’ai fait semblant de m’y connaître. » | Remplacer le visage par un Parl’Anim en médaillon, au même emplacement. Hausser un sourcil pendant que le capot s’ouvre. | Piloter la bouche avec la prise originale. Réutiliser le portrait autorisé ou prévoir son coût. |
+| 00:39–00:46 | Le narrateur éclate de rire | Revenir à la vidéo originale au même instant, puis au plein cadre. | Garder le rire entier et attendre sa fin pour reprendre la musique. |
+
+### 5E. Réaliser les changements de médaillon
+
+1. **Garder une seule horloge.** Conserve la narration sur une piste continue. Si la vidéo contient déjà cette voix, évite de la doubler. Lorsqu’on cache le narrateur, laisse son image avancer dans le temps du montage.
+2. **Préparer les dispositions.** Dans la composition, distingue l’illustration principale, la vidéo du narrateur et le portrait animé. Prépare les états utiles en pleine image, en incrustation vidéo, en incrustation Parl’Anim ou sans médaillon. Avec un enregistrement audio seul, propose l’avatar ou le plein écran illustré. N’invente pas de vidéo du narrateur.
+3. **Soigner le cadrage.** Place le médaillon au-dessus de l’illustration. Essaie une largeur proche du quart de l’image, adapte-la au visage et au format de sortie. Utilise un masque rond ou arrondi si disponible. Garde les yeux visibles, respecte les proportions et réserve une zone pour les sous-titres.
+4. **Raccorder les scènes.** Programme les changements de disposition et de visibilité au repère vocal choisi. Aligne échelle, regard et centre du visage entre vidéo et avatar. N’affiche qu’un des deux à la fois, sauf pendant une transition voulue. Calcule les poses depuis la voix isolée selon le chapitre 6A. Au retour, retrouve la bonne image de la vidéo et la bonne syllabe.
+5. **Tester les raccords.** Lis quelques secondes avant et après chaque bascule, puis démarre directement au milieu de la scène. Vérifie l’absence d’écho, de bouche résiduelle, de reprise au début de la vidéo ou de masque qui recouvre une information. Si un effet doit être préparé à l’extérieur, indique quelle partie restera modifiable dans Snkoz.
+
 ## 6. Synchroniser voix, musique et image
 
 ### 6A. Voix et Parl’Anim
@@ -230,6 +297,8 @@ Deux méthodes ont été utilisées dans les épisodes de référence.
 
 Dans le premier réglage, les neuf valeurs du CC 20 sont 0, 16, 32, 48, 64, 80, 96, 112 et 127. Pour une adaptation à quatre poses, on peut regrouper repos et lèvres fermées, dents et voyelles étirées, bouche ouverte, bouche arrondie. Vérifie les consonnes et les silences à l’écoute. Une fois la bouche inscrite dans le montage, modifier le fichier MIDI seul ne change plus les poses du film.
 
+**Choix des voix.** Pour une fiction, définis pour chaque personnage un timbre, un débit et une intention. Conserve une référence de jeu entre les scènes. Utilise les prises fournies ou, si nécessaire, un moteur vocal disponible dans la langue voulue. Un moteur local externe peut fournir les WAV à Snkoz. Vérifie les conditions des modèles et des voix avant diffusion. Ne reproduis une voix réelle qu’avec autorisation. Teste les noms propres, les émotions, les chuchotements et les silences avant de produire toutes les répliques.
+
 ### 6B. Musique General MIDI
 
 Sépare les **commandes visuelles**, les **voix et bruitages** et la **partition musicale**. En R36, la banque General MIDI du rendu reçoit un fichier MIDI musical dédié. Les commandes Animaclic ne sont pas envoyées au synthétiseur. Pour qu’une même note déclenche un son et une lumière, utilise ses dates dans les deux parcours.
@@ -243,6 +312,12 @@ Sépare les **commandes visuelles**, les **voix et bruitages** et la **partition
 À tempo constant, une noire dure 60 divisé par le nombre de BPM. À 144 BPM en 4/4, une mesure dure 1,6667 seconde, soit exactement 40 images à 24 images/s. Une démo de 36 mesures dure 60 secondes. Si elle commence après 44 mesures, elle va de l’image 1 760 incluse à l’image 3 200 exclue, en comptant depuis zéro. Avec des changements de tempo, calcule les dates en suivant chaque segment de la carte de tempo.
 
 Pour une prise matérielle ultérieure, fournis si demandé une version d’écoute GM et une version dont seule la musique à remplacer est retirée. Préserve les voix et les bruitages qui traversent la plage. Précise le tempo, le premier temps, la fin et la cadence du film. Vérifie aussi la queue des effets au raccord.
+
+### 6D. Choisir la couleur sonore
+
+La section 6B décrit une possibilité de rendu. Le General MIDI n’est pas imposé. Selon l’intention et les moyens, utilise les compositions fournies, des instruments acoustiques, des échantillons, de la synthèse, une musique originale générée avec accord ou des instruments virtuels rendus en WAV dans un hôte externe. Ne suppose pas qu’un module externe est installé ou directement pris en charge par Snkoz.
+
+Prévois où la musique commence, se transforme, s’interrompt et revient. Compose pour l’action et l’émotion. Essaie par exemple de transformer le rythme d’une machine en percussion, puis de laisser seulement son bruit mécanique après la coupe. Pour une narration, préserve la compréhension des mots et les respirations. Sépare voix, ambiances, effets et musique afin de pouvoir les doser ou les remplacer. Conserve les références des sons utilisés.
 
 ## 7. Contrôler et livrer
 
@@ -260,6 +335,8 @@ Pour une prise matérielle ultérieure, fournis si demandé une version d’éco
 | L’extrait correspond à la même plage du film | Reconstruire les événements antérieurs à la coupe avant de rendre la première image |
 
 Pour un film, contrôle le MP4 livré, sa définition, sa durée, la cadence et le nombre d’images. Écoute les passages clés. Examine les changements de plan, les instants de contact et la dernière image. En cas d’erreur, conserve le détail dans un fichier `.log`. Distingue clairement vérification des fichiers, relecture native, rendu, essai en direct et essai matériel.
+
+**Contrôle artistique et budget.** Vérifie que le premier plan donne envie de poursuivre, que chaque illustration sert le propos et que les changements de rythme restent perceptibles. Pour une narration, contrôle les passages clés du tableau 5D avec et sans médaillon. Compare les ressources créées aux moyens convenus. Signale les coûts inconnus, les traitements externes et les contrôles que tu n’as pas pu effectuer.
 
 ### 7B. Organisation conseillée
 
